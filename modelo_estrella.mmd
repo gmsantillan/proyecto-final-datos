@@ -1,0 +1,8 @@
+flowchart LR
+  FP[["fact_poblacion<br/>jóvenes de 18 a 24"]] --- DR
+  DP["dim_periodo<br/>año, semestre, frecuencia"] --- F
+  DR["dim_provincia<br/>código INEC"] --- F
+  DI["dim_institucion · SCD2<br/>nombre, financiamiento, vigencia"] --- F
+  F[["fact_matricula<br/>matriculas"]]
+  F --- DC["dim_carrera"]
+  F --- DF["dim_perfil<br/>sexo, etnia, discapacidad,<br/>modalidad, beca"]

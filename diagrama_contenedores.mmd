@@ -1,0 +1,12 @@
+flowchart LR
+  S["SENESCYT<br/>2 XLSX"] --> ING
+  I["INEC<br/>tabla 2.1"] --> ING
+  subgraph L["Lakehouse de matrícula · carpeta lago/"]
+    ING["Ingesta<br/>Python<br/>huella SHA-256"] --> B[("Bronce<br/>Delta, todo texto<br/>3 tablas")]
+    B --> T1["Limpieza y conciliación<br/>pandas"] --> PL[("Plata<br/>Delta, tipada<br/>2 tablas")]
+    PL --> T2["Modelado<br/>estrella y SCD2"] --> O[("Oro<br/>Delta<br/>8 tablas")]
+    C["Controles<br/>SQL C1 a C5<br/>Great Expectations"] -.->|"verifica"| PL
+    C -.->|"verifica"| O
+  end
+  O --> D["DuckDB<br/>consultas SQL"] --> U["👤 Planificación"]
+  O --> F["ia_fragmentos"] --> A["👤 Asistente de IA"]

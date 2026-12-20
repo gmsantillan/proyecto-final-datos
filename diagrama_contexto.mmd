@@ -1,0 +1,12 @@
+flowchart LR
+  P["👤 Equipo de planificación académica<br/>decide dónde abrir o reforzar oferta"]
+  A["👤 Asistente de IA<br/>consulta solo agregados"]
+  S["SENESCYT · SIAU<br/>matrícula en XLSX"]
+  I["INEC<br/>población por provincia y edad"]
+  subgraph L["Sistema: Lakehouse de matrícula"]
+    LK["Guarda, concilia y versiona<br/>las cifras de educación superior"]
+  end
+  S -->|"archivo completo, sin calendario fijo"| LK
+  I -->|"tabla 2.1, Revisión 2024"| LK
+  LK -->|"indicadores por provincia, sexo y carrera"| P
+  LK -->|"fragmentos con fuente y fecha"| A
